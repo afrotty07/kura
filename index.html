@@ -1,817 +1,474 @@
 <!DOCTYPE html>
 <html lang="ja">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>大正時代〜昭和初期学習サイト - 共通テスト向け</title>
-    <script src="https://cdn.tailwindcss.com"></script&gt;
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap&quot; rel="stylesheet">
-<style>
-/* 基本的なスタイル */
-body {
-font-family: 'Inter', sans-serif;
-background-color: #e8f5e9; /* Light green-gray background for a different feel */
-color: #212121;
-}
-.container {
-max-width: 900px;
-}
-.section-title {
-border-left: 6px solid #4caf50; /* Green for accent, symbolizing growth/modernization */
-padding-left: 1rem;
-}
-.card {
-background-color: #ffffff;
-border-radius: 12px;
-box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-}
-/* ボタンのスタイル */
-.button {
-background-color: #4caf50; /* Green button */
-color: white;
-padding: 0.75rem 1.5rem;
-border-radius: 8px;
-transition: background-color 0.3s ease;
-cursor: pointer; /* カーソルをポインターにする */
-}
-.button:hover {
-background-color: #388e3c;
-}
-/* タイムラインのスタイル */
-.timeline {
-position: relative;
-padding-left: 30px;
-}
-.timeline:before {
-content: '';
-position: absolute;
-left: 10px;
-top: 0;
-bottom: 0;
-width: 2px;
-background-color: #c8e6c9;
-}
-.timeline-item {
-position: relative;
-margin-bottom: 20px;
-}
-.timeline-item:before {
-content: '';
-position: absolute;
-left: -20px;
-top: 5px;
-width: 12px;
-height: 12px;
-background-color: #4caf50;
-border-radius: 50%;
-border: 2px solid white;
-box-shadow: 0 0 0 2px #4caf50;
-}
-.timeline-date {
-font-weight: 700;
-color: #4caf50;
-margin-bottom: 5px;
-}
-/* 選択問題のスタイル */
-.question {
-margin-bottom: 20px;
-padding: 15px;
-background-color: #e0f2f1; /* Light teal for questions */
-border-left: 4px solid #00897b; /* Teal accent */
-border-radius: 8px;
-}
-.question p {
-font-weight: bold;
-margin-bottom: 10px;
-color: #004d40;
-}
-.question ol {
-list-style-type: upper-alpha;
-padding-left: 25px;
-}
-.question li {
-margin-bottom: 5px;
-cursor: pointer;
-padding: 5px;
-border-radius: 4px;
-transition: background-color 0.2s;
-}
-.question li:hover {
-background-color: #b2dfdb;
-}
-.answer-reveal {
-margin-top: 10px;
-font-weight: bold;
-color: #2e7d32; /* Darker green for correct answer */
-display: none; /* Hidden by default */
-border-top: 1px solid #e0e0e0;
-padding-top: 10px;
-}
-.answer-reveal .explanation {
-font-weight: normal;
-color: #424242;
-margin-top: 5px;
-line-height: 1.5;
-}
-.wrong-answer {
-color: #d32f2f; /* Red for wrong answer */
-}
-.correct-answer-li {
-background-color: #c8e6c9; /* Light green for correct choice */
-}
-.wrong-answer-li {
-background-color: #ffcdd2; /* Light red for wrong choice */
-}
-/* 穴埋め問題のスタイル */
-.fill-in-question {
-margin-bottom: 20px;
-padding: 15px;
-background-color: #e0f2f1; /* Light teal for fill-in questions */
-border-left: 4px solid #00897b; /* Teal accent */
-border-radius: 8px;
-}
-.fill-in-question p {
-font-weight: bold;
-margin-bottom: 10px;
-color: #004d40;
-}
-.fill-in-question .blank-spot {
-border-bottom: 2px dashed #9e9e9e; /* Dashed line for blank */
-padding-bottom: 2px;
-min-width: 80px; /* Ensure blank is visible */
-display: inline-block;
-text-align: center;
-font-weight: normal;
-cursor: pointer; /* カーソルをポインターにする */
-}
-.fill-in-answer-reveal {
-margin-top: 10px;
-font-weight: bold;
-color: #2e7d32;
-display: none;
-border-top: 1px solid #e0e0e0;
-padding-top: 10px;
-}
-.fill-in-answer-reveal .correct-word {
-color: #2e7d32;
-}
-.fill-in-answer-reveal .explanation {
-font-weight: normal;
-color: #424242;
-margin-top: 5px;
-line-height: 1.5;
-}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>大正時代〜昭和初期学習サイト - 共通テスト向け</title>
 
-/* ページトップボタンのスタイル */
-#back-to-top {
-position: fixed;
-bottom: 20px;
-right: 20px;
-background-color: #4caf50;
-color: white;
-padding: 10px 15px;
-border-radius: 50%;
-font-size: 1.5rem;
-text-decoration: none;
-box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-display: none; /* 初期は非表示 */
-z-index: 1000;
-}
-#back-to-top:hover {
-background-color: #388e3c;
-}
+  <!-- TailwindCSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 
-/* プログレストラッカーのスタイル */
-.progress-tracker {
-background-color: #e0f7fa; /* Light cyan for progress */
-border-left: 4px solid #00bcd4; /* Cyan accent */
-border-radius: 8px;
-padding: 15px;
-margin-bottom: 20px;
-font-weight: bold;
-color: #006064;
-}
+  <style>
+    /* 基本スタイル */
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #e8f5e9;
+      color: #212121;
+    }
+    .container { max-width: 900px; }
+    .section-title {
+      border-left: 6px solid #4caf50;
+      padding-left: 1rem;
+    }
+    .card {
+      background-color: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
 
-/* AI/シャア/アムロ質問セクションのスタイル */
-.ai-qa-section {
-background-color: #f0f4c3; /* 淡い黄色 */
-border-left: 4px solid #cddc39; /* 黄緑色のアクセント */
-border-radius: 8px;
-padding: 15px;
-margin-top: 20px;
-}
-.ai-qa-section textarea {
-width: 100%;
-padding: 10px;
-border-radius: 8px;
-border: 1px solid #ccc;
-margin-bottom: 10px;
-}
-.ai-response-area {
-margin-top: 15px;
-padding: 10px;
-background-color: #ffffff;
-border-radius: 8px;
-border: 1px solid #e0e0e0;
-min-height: 100px; /* 応答エリアの最小高さ */
-color: #424242;
-}
-.ai-response-area p {
-margin-bottom: 10px;
-}
-.ai-response-area .sources {
-font-size: 0.9em;
-color: #616161;
-margin-top: 10px;
-border-top: 1px dashed #e0e0e0;
-padding-top: 5px;
-}
-.loading-indicator {
-display: none; /* 初期は非表示 */
-color: #4caf50;
-font-weight: bold;
-margin-top: 10px;
-}
+    /* ボタン */
+    .button {
+      background-color: #4caf50;
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      transition: background-color 0.3s ease;
+      cursor: pointer;
+    }
+    .button:hover { background-color: #388e3c; }
 
-/* モード切り替えボタンのスタイル */
-#mode-toggle-button {
-margin-top: 1rem;
-background-color: #607d8b; /* Blue-grey for mode toggle */
-}
-#mode-toggle-button:hover {
-background-color: #455a64;
-}
-#current-mode-display {
-font-weight: bold;
-margin-bottom: 1rem;
-text-align: center;
-color: #424242;
-}
-</style>
+    /* タイムライン */
+    .timeline { position: relative; padding-left: 30px; }
+    .timeline:before {
+      content: '';
+      position: absolute; left: 10px; top: 0; bottom: 0;
+      width: 2px; background-color: #c8e6c9;
+    }
+    .timeline-item { position: relative; margin-bottom: 20px; }
+    .timeline-item:before {
+      content: '';
+      position: absolute; left: -20px; top: 5px;
+      width: 12px; height: 12px; background-color: #4caf50;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 2px #4caf50;
+    }
+    .timeline-date {
+      font-weight: 700; color: #4caf50; margin-bottom: 5px;
+    }
+
+    /* 選択問題 */
+    .question {
+      margin-bottom: 20px; padding: 15px;
+      background-color: #e0f2f1; border-left: 4px solid #00897b; border-radius: 8px;
+    }
+    .question p { font-weight: bold; margin-bottom: 10px; color: #004d40; }
+    .question ol { list-style-type: upper-alpha; padding-left: 25px; }
+    .question li {
+      margin-bottom: 5px; cursor: pointer; padding: 5px; border-radius: 4px; transition: background-color .2s;
+    }
+    .question li:hover { background-color: #b2dfdb; }
+    .answer-reveal {
+      margin-top: 10px; font-weight: bold; color: #2e7d32; display: none;
+      border-top: 1px solid #e0e0e0; padding-top: 10px;
+    }
+    .answer-reveal .explanation { font-weight: normal; color: #424242; margin-top: 5px; line-height: 1.5; }
+    .correct-answer-li { background-color: #c8e6c9; }
+    .wrong-answer-li { background-color: #ffcdd2; }
+
+    /* 穴埋め */
+    .fill-in-question {
+      margin-bottom: 20px; padding: 15px;
+      background-color: #e0f2f1; border-left: 4px solid #00897b; border-radius: 8px;
+    }
+    .fill-in-question p { font-weight: bold; margin-bottom: 10px; color: #004d40; }
+    .fill-in-question .blank-spot {
+      border-bottom: 2px dashed #9e9e9e; padding-bottom: 2px; min-width: 80px;
+      display: inline-block; text-align: center; font-weight: normal; cursor: pointer;
+    }
+    .fill-in-answer-reveal {
+      margin-top: 10px; font-weight: bold; color: #2e7d32; display: none;
+      border-top: 1px solid #e0e0e0; padding-top: 10px;
+    }
+    .fill-in-answer-reveal .correct-word { color: #2e7d32; }
+    .fill-in-answer-reveal .explanation { font-weight: normal; color: #424242; margin-top: 5px; line-height: 1.5; }
+
+    /* プログレストラッカー */
+    .progress-tracker {
+      background-color: #e0f7fa; border-left: 4px solid #00bcd4; border-radius: 8px;
+      padding: 15px; margin-bottom: 20px; font-weight: bold; color: #006064;
+    }
+
+    /* AI/キャラクター質問 */
+    .ai-qa-section {
+      background-color: #f0f4c3; border-left: 4px solid #cddc39; border-radius: 8px; padding: 15px; margin-top: 20px;
+    }
+    .ai-qa-section textarea {
+      width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ccc; margin-bottom: 10px;
+    }
+    .ai-response-area {
+      margin-top: 15px; padding: 10px; background-color: #fff; border-radius: 8px; border: 1px solid #e0e0e0;
+      min-height: 100px; color: #424242;
+    }
+    .ai-response-area p { margin-bottom: 10px; }
+    .ai-response-area .sources {
+      font-size: .9em; color: #616161; margin-top: 10px; border-top: 1px dashed #e0e0e0; padding-top: 5px;
+    }
+    .loading-indicator { display: none; color: #4caf50; font-weight: bold; margin-top: 10px; }
+
+    /* モード切り替え */
+    #mode-toggle-button { margin-top: 1rem; background-color: #607d8b; }
+    #mode-toggle-button:hover { background-color: #455a64; }
+    #current-mode-display { font-weight: bold; margin-bottom: 1rem; text-align: center; color: #424242; }
+
+    /* ページトップボタン */
+    #back-to-top {
+      position: fixed; bottom: 20px; right: 20px; background-color: #4caf50; color: #fff;
+      padding: 10px 15px; border-radius: 50%; font-size: 1.5rem; text-decoration: none;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1); display: none; z-index: 1000;
+    }
+    #back-to-top:hover { background-color: #388e3c; }
+  </style>
 </head>
+
 <body class="p-4 sm:p-6 lg:p-8">
-<div class="container mx-auto bg-white rounded-lg p-6 shadow-xl">
-<header class="text-center mb-10 pb-5 border-b-2 border-gray-200">
-<h1 class="text-4xl sm:text-5xl font-extrabold text-gray-800 mb-4">大正時代〜昭和初期学習サイト</h1>
-<p class="text-lg text-gray-600">共通テスト対策！激動の時代を徹底解説</p>
-<div id="current-mode-display">現在のモード: シャア・アズナブル</div>
-<button class="button" id="mode-toggle-button" onclick="toggleMode()">アムロ・レイモードに切り替える</button>
-</header>
+  <div class="container mx-auto bg-white rounded-lg p-6 shadow-xl">
+    <header class="text-center mb-10 pb-5 border-b-2 border-gray-200">
+      <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-800 mb-4">大正時代〜昭和初期学習サイト</h1>
+      <p class="text-lg text-gray-600">共通テスト対策！激動の時代を徹底解説</p>
+      <div id="current-mode-display">現在のモード: シャア・アズナブル</div>
+      <button class="button" id="mode-toggle-button" type="button">アムロ・レイモードに切り替える</button>
+    </header>
 
-<!-- 目次 (Navigation) - 削除しました -->
+    <section id="section-intro" class="mb-10 card p-6">
+      <h2 class="text-3xl font-bold mb-6 section-title text-gray-800">1. はじめに：大正時代〜昭和初期とは</h2>
+      <p class="text-gray-700 leading-relaxed mb-4">
+        この時代は、明治時代末期から大正デモクラシー、そして昭和初期の軍部の台頭と国際情勢の緊張まで、日本が大きく変化した激動の時期です。
+        経済の発展と不況、普通選挙の実現と治安維持法の制定、国際協調と大陸政策の対立など、現代日本の礎となる重要な出来事が数多く起こりました。
+      </p>
+      <p class="text-gray-700 leading-relaxed">
+        本サイトでは、この時代の主要な政治、経済、社会、外交の出来事について、共通テストで問われるポイントを中心に解説していきます。
+      </p>
+    </section>
 
-<section id="section-intro" class="mb-10 card p-6">
-<h2 class="text-3xl font-bold mb-6 section-title text-gray-800">1. はじめに：大正時代〜昭和初期とは</h2>
-<p class="text-gray-700 leading-relaxed mb-4">
-この時代は、明治時代末期から大正デモクラシー、そして昭和初期の軍部の台頭と国際情勢の緊張まで、日本が大きく変化した激動の時期です。
-経済の発展と不況、普通選挙の実現と治安維持法の制定、国際協調と大陸政策の対立など、現代日本の礎となる重要な出来事が数多く起こりました。
-</p>
-<p class="text-gray-700 leading-relaxed">
-本サイトでは、この時代の主要な政治、経済、社会、外交の出来事について、共通テストで問われるポイントを中心に解説していきます。
-</p>
-</section>
+    <section id="section-meiji" class="mb-10 card p-6">
+      <h2 class="text-3xl font-bold mb-6 section-title text-gray-800">2. 明治時代末期 (桂園時代〜大正政変)</h2>
+      <h3 class="text-2xl font-semibold mb-4 text-gray-700">2-1. 政治の動向と護憲運動</h3>
+      <ul class="list-disc pl-8 mb-6 text-gray-700 leading-relaxed">
+        <li class="mb-2">
+          <strong class="text-green-600">桂園時代：</strong> 伊藤博文や山県有朋らが元老として影響力を持ち、後継者である<strong class="text-green-600">桂太郎</strong>と<strong class="text-green-600">西園寺公望</strong>が交互に組閣しました。日露戦争後の大陸進出が進む激動の時代でした。
+        </li>
+        <li class="mb-2">
+          <strong class="text-green-600">陸軍2個師団増設要求：</strong> 第2次西園寺公望内閣が緊縮財政方針をとり、1907年の帝国国防方針に基づく陸軍の2個師団増設要求を拒否。陸相<strong class="text-green-600">上原勇作</strong>が帷幄上奏権を行使して単独辞職し、内閣総辞職の原因となりました。
+        </li>
+        <li class="mb-2">
+          <strong class="text-green-600">第一次護憲運動：</strong> 桂太郎が内大臣兼侍従長から組閣したことに対し、「宮中・府中の別」を乱すとの批判が高まり、<strong class="text-green-600">「閥族打破」「憲政擁護」</strong>をスローガンに運動が展開。立憲政友会の<strong class="text-green-600">尾崎行雄</strong>と立憲国民党の<strong class="text-green-600">犬養毅</strong>が中心となり、民衆も加わる大規模な運動となり、桂内閣はわずか53日間で総辞職しました（<strong class="text-green-600">大正政変</strong>）。
+        </li>
+        <li class="mb-2">
+          <strong class="text-green-600">山本権兵衛内閣：</strong> 桂辞職後、海軍薩摩閥の<strong class="text-green-600">山本権兵衛</strong>が立憲政友会を与党として組閣しました。
+        </li>
+      </ul>
+    </section>
 
-<section id="section-meiji" class="mb-10 card p-6">
-<h2 class="text-3xl font-bold mb-6 section-title text-gray-800">2. 明治時代末期 (桂園時代〜大正政変)</h2>
-<h3 class="text-2xl font-semibold mb-4 text-gray-700">2-1. 政治の動向と護憲運動</h3>
-<ul class="list-disc pl-8 mb-6 text-gray-700 leading-relaxed">
-<li class="mb-2">
-<strong class="text-green-600">桂園時代：</strong> 伊藤博文や山県有朋らが元老として影響力を持ち、後継者である<strong class="text-green-600">桂太郎</strong>と<strong class="text-green-600">西園寺公望</strong>が交互に組閣しました。日露戦争後の大陸進出が進む激動の時代でした。
-</li>
-<li class="mb-2">
-<strong class="text-green-600">陸軍2個師団増設要求：</strong> 第2次西園寺公望内閣が緊縮財政方針をとり、1907年の帝国国防方針に基づく陸軍の2個師団増設要求を拒否。陸相<strong class="text-green-600">上原勇作</strong>が帷幄上奏権を行使して単独辞職し、内閣総辞職の原因となりました。
-</li>
-<li class="mb-2">
-<strong class="text-green-600">第一次護憲運動：</strong> 桂太郎が内大臣兼侍従長から組閣したことに対し、「宮中・府中の別」を乱すとの批判が高まり、<strong class="text-green-600">「閥族打破」「憲政擁護」</strong>をスローガンに運動が展開。立憲政友会の<strong class="text-green-600">尾崎行雄</strong>と立憲国民党の<strong class="text-green-600">犬養毅</strong>が中心となり、民衆も加わる大規模な運動となり、桂内閣はわずか53日間で総辞職しました（<strong class="text-green-600">大正政変</strong>）。
-</li>
-<li class="mb-2">
-<strong class="text-green-600">山本権兵衛内閣：</strong> 桂辞職後、海軍薩摩閥の<strong class="text-green-600">山本権兵衛</strong>が立憲政友会を与党として組閣しました。
-</li>
-</ul>
-</section>
+    <section id="section-taisho" class="mb-10 card p-6">
+      <h2 class="text-3xl font-bold mb-6 section-title text-gray-800">3. 大正時代 (1912年〜1926年)</h2>
+      <h3 class="text-2xl font-semibold mb-4 text-gray-700">3-1. 大戦景気と政党政治の発展、そして国際協調へ</h3>
+      <ul class="list-disc pl-8 mb-6 text-gray-700 leading-relaxed">
+        <li class="mb-2">
+          <strong class="text-green-600">第一次世界大戦：</strong> 日本は日英同盟を理由に参戦し、中国に<strong class="text-green-600">二十一カ条要求</strong>を提出しました。これにより、日本経済は特需景気（大戦景気）を迎えました。
+        </li>
+        <li class="mb-2">
+          <strong class="text-green-600">米騒動と原内閣：</strong> 大戦景気下で米価が高騰し、<strong class="text-green-600">米騒動</strong>が全国に拡大。寺内正毅内閣が総辞職し、<strong class="text-green-600">原敬</strong>を首相とする初の本格的政党内閣が成立しました（「平民宰相」）。
+        </li>
+        <li class="mb-2">
+          <strong class="text-green-600">ワシントン体制：</strong> アメリカ主導の<strong class="text-green-600">ワシントン会議</strong>に参加し、<strong class="text-green-600">四カ国条約</strong>（日英同盟の終了）、<strong class="text-green-600">九カ国条約</strong>（中国の門戸開放・機会均等）、<strong class="text-green-600">海軍軍縮条約</strong>が締結され、国際協調路線がとられました。
+        </li>
+        <li class="mb-2">
+          <strong class="text-green-600">大正デモクラシーと社会の変化：</strong>
+          <ul class="list-disc pl-6">
+            <li><strong class="text-green-600">普通選挙法：</strong> 1925年、25歳以上の男子に選挙権が与えられ、普通選挙が実現しました。</li>
+            <li><strong class="text-green-600">治安維持法：</strong> 同年、社会主義運動などを抑圧するため、<strong class="text-green-600">治安維持法</strong>が制定され、<strong class="text-green-600">特別高等警察（特高）</strong>が全国に配置されました。</li>
+          </ul>
+        </li>
+        <li class="mb-2">
+          <strong class="text-green-600">中国情勢と日本の外交：</strong>
+          <ul class="list-disc pl-6">
+            <li>中国では軍閥が割拠する中、<strong class="text-green-600">中国国民党</strong>が<strong class="text-green-600">中国共産党</strong>と提携（<strong class="text-green-600">第一次国共合作</strong>）し、<strong class="text-green-600">蒋介石</strong>が国民革命軍を率いて<strong class="text-green-600">北伐</strong>を開始。</li>
+            <li><strong class="text-green-600">若槻内閣</strong>は<strong class="text-green-600">幣原喜重郎</strong>外相のもと、中国国内不干渉の協調外交方針をとりました。</li>
+            <li><strong class="text-green-600">田中義一内閣：</strong> 首相が外相を兼任し、外交方針を転換。北伐に対応するため、日本居留民保護を口実に1927年から3次にわたって<strong class="text-green-600">山東出兵</strong>を断行し、二次出兵では国民革命軍と衝突する<strong class="text-green-600">済南事件</strong>も発生。<strong class="text-green-600">東方会議</strong>で満州権益を実力で守る方針を決定しました。</li>
+          </ul>
+        </li>
+      </ul>
+    </section>
 
-<section id="section-taisho" class="mb-10 card p-6">
-<h2 class="text-3xl font-bold mb-6 section-title text-gray-800">3. 大正時代 (1912年〜1926年)</h2>
-<h3 class="text-2xl font-semibold mb-4 text-gray-700">3-1. 大戦景気と政党政治の発展、そして国際協調へ</h3>
-<ul class="list-disc pl-8 mb-6 text-gray-700 leading-relaxed">
-<li class="mb-2">
-<strong class="text-green-600">第一次世界大戦：</strong> 日本は日英同盟を理由に参戦し、中国に<strong class="text-green-600">二十一カ条要求</strong>を提出しました。これにより、日本経済は特需景気（大戦景気）を迎えました。
-</li>
-<li class="mb-2">
-<strong class="text-green-600">米騒動と原内閣：</strong> 大戦景気下で米価が高騰し、<strong class="text-green-600">米騒動</strong>が全国に拡大。寺内正毅内閣が総辞職し、<strong class="text-green-600">原敬</strong>を首相とする初の本格的政党内閣が成立しました（「平民宰相」）。
-</li>
-<li class="mb-2">
-<strong class="text-green-600">ワシントン体制：</strong> アメリカ主導の<strong class="text-green-600">ワシントン会議</strong>に参加し、<strong class="text-green-600">四カ国条約</strong>（日英同盟の終了）、<strong class="text-green-600">九カ国条約</strong>（中国の門戸開放・機会均等）、<strong class="text-green-600">海軍軍縮条約</strong>が締結され、国際協調路線がとられました。
-</li>
-<li class="mb-2">
-<strong class="text-green-600">大正デモクラシーと社会の変化：</strong>
-<ul>
-<li><strong class="text-green-600">普通選挙法：</strong> 1925年、25歳以上の男子に選挙権が与えられ、普通選挙が実現しました。</li>
-<li><strong class="text-green-600">治安維持法：</strong> 同年、社会主義運動などを抑圧するため、<strong class="text-green-600">治安維持法</strong>が制定され、<strong class="text-green-600">特別高等警察（特高）</strong>が全国に配置されました。</li>
-</ul>
-</li>
-<li class="mb-2">
-<strong class="text-green-600">中国情勢と日本の外交：</strong>
-<ul>
-<li>中国では軍閥が割拠する中、<strong class="text-green-600">中国国民党</strong>が<strong class="text-green-600">中国共産党</strong>と提携し（<strong class="text-green-600">第一次国共合作</strong>）、<strong class="text-green-600">蒋介石</strong>が国民革命軍を率いて<strong class="text-green-600">北伐</strong>を開始。</li>
-<li><strong class="text-green-600">若槻内閣</strong>は<strong class="text-green-600">幣原喜重郎</strong>外相のもと、中国国内不干渉の協調外交方針をとりました。</li>
-<li><strong class="text-green-600">田中義一内閣：</strong> 首相が外相を兼任し、外交方針を転換。北伐に対応するため、日本居留民保護を口実に1927年から3次にわたって<strong class="text-green-600">山東出兵</strong>を断行し、二次出兵では国民革命軍と衝突する<strong class="text-green-600">済南事件</strong>も発生。<strong class="text-green-600">東方会議</strong>で満州権益を実力で守る方針を決定しました。</li>
-</ul>
-</li>
-</ul>
-</section>
+    <section id="section-showa" class="mb-10 card p-6">
+      <h2 class="text-3xl font-bold mb-6 section-title text-gray-800">4. 昭和初期 (1926年〜1945年)</h2>
+      <h3 class="text-2xl font-semibold mb-4 text-gray-700">4-1. 満州事変と不況の深刻化</h3>
+      <ul class="list-disc pl-8 mb-6 text-gray-700 leading-relaxed">
+        <li class="mb-2"><strong class="text-green-600">張作霖爆殺事件：</strong> 関東軍の謀略によって引き起こされ、田中内閣は天皇の不興を買い総辞職。</li>
+        <li class="mb-2"><strong class="text-green-600">不戦条約：</strong> 田中内閣は欧米との協調も維持し、1928年にはパリで戦争放棄を宣言する<strong class="text-green-600">不戦条約</strong>に調印しました。</li>
+        <li class="mb-2"><strong class="text-green-600">慢性不況：</strong> 1920年代の日本経済は慢性不況が続き、再三の恐慌に対し政府は<strong class="text-green-600">日本銀行による救済融資</strong>でしのぎましたが、経済界の整理は進まず、工業の国際競争力不足が深刻化しました。</li>
+      </ul>
+    </section>
 
-<section id="section-showa" class="mb-10 card p-6">
-<h2 class="text-3xl font-bold mb-6 section-title text-gray-800">4. 昭和初期 (1926年〜1945年)</h2>
-<h3 class="text-2xl font-semibold mb-4 text-gray-700">4-1. 満州事変と不況の深刻化</h3>
-<ul class="list-disc pl-8 mb-6 text-gray-700 leading-relaxed">
-<li class="mb-2">
-<strong class="text-green-600">張作霖爆殺事件：</strong> 関東軍の謀略によって引き起こされ、田中内閣は天皇の不興を買い総辞職。
-</li>
-<li class="mb-2">
-<strong class="text-green-600">不戦条約：</strong> 田中内閣は欧米との協調も維持し、1928年にはパリで戦争放棄を宣言する<strong class="text-green-600">不戦条約</strong>に調印しました。
-</li>
-<li class="mb-2">
-<strong class="text-green-600">慢性不況：</strong> 1920年代の日本経済は慢性不況が続き、再三の恐慌に対し政府は<strong class="text-green-600">日本銀行による救済融資</strong>でしのぎましたが、経済界の整理は進まず、工業の国際競争力不足が深刻化しました。
-</li>
-<!-- PDFには満州事変以降の記述が少ないため、一旦ここで区切ります -->
-</ul>
-</section>
+    <section id="section-timeline" class="mb-10 card p-6">
+      <h2 class="text-3xl font-bold mb-6 section-title text-gray-800">5. 大正時代〜昭和初期 年表</h2>
+      <div class="timeline">
+        <div class="timeline-item"><div class="timeline-date">1907年</div><div class="text-gray-700">帝国国防方針決定。</div></div>
+        <div class="timeline-item"><div class="timeline-date">1912年</div><div class="text-gray-700">大正政変。</div></div>
+        <div class="timeline-item"><div class="timeline-date">1914年</div><div class="text-gray-700">第一次世界大戦勃発。</div></div>
+        <div class="timeline-item"><div class="timeline-date">1915年</div><div class="text-gray-700">中国に二十一カ条要求を提出。</div></div>
+        <div class="timeline-item"><div class="timeline-date">1918年</div><div class="text-gray-700">米騒動発生。原敬内閣成立。</div></div>
+        <div class="timeline-item"><div class="timeline-date">1921年〜1922年</div><div class="text-gray-700">ワシントン会議開催。</div></div>
+        <div class="timeline-item"><div class="timeline-date">1925年</div><div class="text-gray-700">普通選挙法と治安維持法が制定される。</div></div>
+        <div class="timeline-item"><div class="timeline-date">1926年</div><div class="text-gray-700">国民党の蒋介石が北伐を開始（第一次国共合作）。</div></div>
+        <div class="timeline-item"><div class="timeline-date">1927年〜1928年</div><div class="text-gray-700">田中義一内閣による山東出兵。済南事件発生。</div></div>
+        <div class="timeline-item"><div class="timeline-date">1927年</div><div class="text-gray-700">東方会議開催。</div></div>
+        <div class="timeline-item"><div class="timeline-date">1928年</div><div class="text-gray-700">張作霖爆殺事件。パリ不戦条約に調印。</div></div>
+      </div>
+    </section>
 
-<section id="section-timeline" class="mb-10 card p-6">
-<h2 class="text-3xl font-bold mb-6 section-title text-gray-800">5. 大正時代〜昭和初期 年表</h2>
-<div class="timeline">
-<div class="timeline-item">
-<div class="timeline-date">1907年</div>
-<div class="text-gray-700">帝国国防方針決定。</div>
-</div>
-<div class="timeline-item">
-<div class="timeline-date">1912年</div>
-<div class="text-gray-700">大正政変。</div>
-</div>
-<div class="timeline-item">
-<div class="timeline-date">1914年</div>
-<div class="text-gray-700">第一次世界大戦勃発。</div>
-</div>
-<div class="timeline-item">
-<div class="timeline-date">1915年</div>
-<div class="text-gray-700">中国に二十一カ条要求を提出。</div>
-</div>
-<div class="timeline-item">
-<div class="timeline-date">1918年</div>
-<div class="text-gray-700">米騒動発生。原敬内閣成立。</div>
-</div>
-<div class="timeline-item">
-<div class="timeline-date">1921年〜1922年</div>
-<div class="text-gray-700">ワシントン会議開催。</div>
-</div>
-<div class="timeline-item">
-<div class="timeline-date">1925年</div>
-<div class="text-gray-700">普通選挙法と治安維持法が制定される。</div>
-</div>
-<div class="timeline-item">
-<div class="timeline-date">1926年</div>
-<div class="text-gray-700">国民党の蒋介石が北伐を開始（第一次国共合作）。</div>
-</div>
-<div class="timeline-item">
-<div class="timeline-date">1927年〜1928年</div>
-<div class="text-gray-700">田中義一内閣による山東出兵。済南事件発生。</div>
-</div>
-<div class="timeline-item">
-<div class="timeline-date">1927年</div>
-<div class="text-gray-700">東方会議開催。</div>
-</div>
-<div class="timeline-item">
-<div class="timeline-date">1928年</div>
-<div class="text-gray-700">張作霖爆殺事件。パリ不戦条約に調印。</div>
-</div>
-</div>
-</section>
+    <section id="section-mcq" class="mb-10 card p-6">
+      <h2 class="text-3xl font-bold mb-6 section-title text-gray-800">6. 共通テスト形式問題</h2>
 
-<section id="section-mcq" class="mb-10 card p-6">
-<h2 class="text-3xl font-bold mb-6 section-title text-gray-800">6. 共通テスト形式問題</h2>
-<!-- プログレストラッカーの追加 -->
-<div class="progress-tracker mb-6">
-<span id="mcq-progress">正解数: 0 / 7</span>
-</div>
-<div class="questions-container">
-<!-- Question 1 -->
-<div class="question" id="q1-modern">
-<p>問1. 「桂園時代」における日本の政治状況に関する記述として、最も適当なものを、次のうちから一つ選べ。</p>
-<ol>
-<li data-correct="true">A. 元老の推薦により桂太郎と西園寺公望が交互に組閣し、政局を主導した。</li>
-<li data-correct="false">B. 藩閥政治が完全に終わり、本格的な政党内閣が定着した時代であった。</li>
-<li data-correct="false">C. 軍部が政府に対して強い発言力を持ち、内閣の倒閣を頻繁に行っていた。</li>
-<li data-correct="false">D. 普通選挙が実現し、民意が直接政治に反映されるようになった。</li>
-</ol>
-<div class="answer-reveal">
-正解: A<br>
-<span class="explanation">
-【解説】<br>
-Aは、明治末期の元老政治の特徴である桂太郎と西園寺公望の交互組閣について正しく述べています。<br>
-Bは原敬内閣以降の特徴です。<br>
-Cのような軍部の強い影響力は昭和初期に顕著になります。<br>
-Dの普通選挙の実現は大正時代の1925年です。
-</span>
-</div>
-</div>
+      <div class="progress-tracker mb-6">
+        <span id="mcq-progress">正解数: 0 / 0</span>
+      </div>
 
-<!-- Question 2 -->
-<div class="question" id="q2-modern">
-<p>問2. 第一次護憲運動のスローガンとして掲げられたものは何か。最も適切なものを選びなさい。</p>
-<ol>
-<li data-correct="true">A. 閥族打破、憲政擁護</li>
-<li data-correct="false">B. 富国強兵、殖産興業</li>
-<li data-correct="false">C. 文明開化、脱亜入欧</li>
-<li data-correct="false">D. 大正デモクラシー、言論の自由</li>
-</ol>
-<div class="answer-reveal">
-正解: A<br>
-<span class="explanation">
-【解説】<br>
-Aは桂太郎内閣への批判として掲げられたものです。<br>
-Bは明治初期の経済政策スローガンです。<br>
-Cも明治初期の思想的スローガンです。<br>
-Dは第一次護憲運動の背景にもなった大正デモクラシーの思想ですが、直接的なスローガンではありません。
-</span>
-</div>
-</div>
+      <div class="questions-container">
+        <!-- Q1 -->
+        <div class="question" id="q1-modern">
+          <p>問1. 「桂園時代」における日本の政治状況に関する記述として、最も適当なものを、次のうちから一つ選べ。</p>
+          <ol>
+            <li data-correct="true">A. 元老の推薦により桂太郎と西園寺公望が交互に組閣し、政局を主導した。</li>
+            <li data-correct="false">B. 藩閥政治が完全に終わり、本格的な政党内閣が定着した時代であった。</li>
+            <li data-correct="false">C. 軍部が政府に対して強い発言力を持ち、内閣の倒閣を頻繁に行っていた。</li>
+            <li data-correct="false">D. 普通選挙が実現し、民意が直接政治に反映されるようになった。</li>
+          </ol>
+          <div class="answer-reveal">
+            正解: A<br>
+            <span class="explanation">
+              【解説】Aは明治末期の元老政治の特徴である交互組閣について正しい。Bは原敬内閣以降。Cは昭和初期に顕著。Dの普通選挙実現は1925年。
+            </span>
+          </div>
+        </div>
 
-<!-- Question 3 -->
-<div class="question" id="q3-modern">
-<p>問3. 1925年に制定された法律として、国民の思想や政治活動を制限することを目的としたものは何か。</p>
-<ol>
-<li data-correct="false">A. 普通選挙法</li>
-<li data-correct="true">B. 治安維持法</li>
-<li data-correct="false">C. 大宝律令</li>
-<li data-correct="false">D. 墾田永年私財法</li>
-</ol>
-<div class="answer-reveal">
-正解: B<br>
-<span class="explanation">
-【解説】<br>
-Aの普通選挙法も1925年に制定されましたが、これは国民の権利拡大を目的としています。<br>
-Bの治安維持法は、社会主義運動などを取り締まるために制定されました。<br>
-CとDは古代日本の法律です。
-</span>
-</div>
-</div>
+        <!-- Q2 -->
+        <div class="question" id="q2-modern">
+          <p>問2. 第一次護憲運動のスローガンとして掲げられたものは何か。最も適切なものを選びなさい。</p>
+          <ol>
+            <li data-correct="true">A. 閥族打破、憲政擁護</li>
+            <li data-correct="false">B. 富国強兵、殖産興業</li>
+            <li data-correct="false">C. 文明開化、脱亜入欧</li>
+            <li data-correct="false">D. 大正デモクラシー、言論の自由</li>
+          </ol>
+          <div class="answer-reveal">
+            正解: A<br>
+            <span class="explanation">【解説】Aは桂太郎内閣への批判として掲げられた。B/Cは明治初期のスローガン。Dは思想的背景だが直接の標語ではない。</span>
+          </div>
+        </div>
 
-<!-- Question 4 -->
-<div class="question" id="q4-modern">
-<p>問4. 第一次世界大戦中に中国に対して日本が要求した、領土や権益に関する不平等な要求の総称は何か。</p>
-<ol>
-<li data-correct="false">A. 日清講和条約</li>
-<li data-correct="true">B. 二十一カ条要求</li>
-<li data-correct="false">C. 日露協約</li>
-<li data-correct="false">D. 不戦条約</li>
-</ol>
-<div class="answer-reveal">
-正解: B<br>
-<span class="explanation">
-【解説】<br>
-Aは日清戦争の講和条約です。<br>
-Bは第一次世界大戦中の1915年に、日本が中国に対して提出したものです。<br>
-Cは日露戦争後に日本とロシアが満州や朝鮮における権益を調整した協約です。<br>
-Dは1928年にパリで結ばれた戦争放棄の条約です。
-</span>
-</div>
-</div>
+        <!-- Q3 -->
+        <div class="question" id="q3-modern">
+          <p>問3. 1925年に制定された法律として、国民の思想や政治活動を制限することを目的としたものは何か。</p>
+          <ol>
+            <li data-correct="false">A. 普通選挙法</li>
+            <li data-correct="true">B. 治安維持法</li>
+            <li data-correct="false">C. 大宝律令</li>
+            <li data-correct="false">D. 墾田永年私財法</li>
+          </ol>
+          <div class="answer-reveal">
+            正解: B<br>
+            <span class="explanation">【解説】Aは権利拡大、Bは思想弾圧が目的。C/Dは古代法。</span>
+          </div>
+        </div>
 
-<!-- Question 5 -->
-<div class="question" id="q5-modern">
-<p>問5. 1918年に全国に広がり、寺内正毅内閣の総辞職の原因となった社会運動は何か。</p>
-<ol>
-<li data-correct="false">A. 足尾銅山鉱毒事件</li>
-<li data-correct="true">B. 米騒動</li>
-<li data-correct="false">C. 大正デモクラシー運動</li>
-<li data-correct="false">D. 小作争議</li>
-</ol>
-<div class="answer-reveal">
-正解: B<br>
-<span class="explanation">
-【解説】<br>
-Aは明治時代に起こった公害問題です。<br>
-Bは第一次世界大戦中の米価高騰が原因で発生し、全国規模の騒動となりました。<br>
-Cは大正時代の政治的・思想的潮流全般を指します。<br>
-Dは地主と小作人の間の争議で、米騒動後に増加しましたが、直接の原因ではありません。
-</span>
-</div>
-</div>
+        <!-- Q4 -->
+        <div class="question" id="q4-modern">
+          <p>問4. 第一次世界大戦中に中国に対して日本が要求した、領土や権益に関する不平等な要求の総称は何か。</p>
+          <ol>
+            <li data-correct="false">A. 日清講和条約</li>
+            <li data-correct="true">B. 二十一カ条要求</li>
+            <li data-correct="false">C. 日露協約</li>
+            <li data-correct="false">D. 不戦条約</li>
+          </ol>
+          <div class="answer-reveal">
+            正解: B<br>
+            <span class="explanation">【解説】Bは1915年の要求。Aは日清戦争の講和。Cは日露の権益調整。Dは1928年の戦争放棄条約。</span>
+          </div>
+        </div>
 
-<!-- Question 6 -->
-<div class="question" id="q6-modern">
-<p>問6. 1920年代に日本の外交方針を協調路線に転換し、中国国内不干渉の立場をとった外相は誰か。</p>
-<ol>
-<li data-correct="false">A. 田中義一</li>
-<li data-correct="true">B. 幣原喜重郎</li>
-<li data-correct="false">C. 原敬</li>
-<li data-correct="false">D. 陸奥宗光</li>
-</ol>
-<div class="answer-reveal">
-正解: B<br>
-<span class="explanation">
-【解説】<br>
-Aの田中義一は積極的な大陸政策を推進しました。<br>
-Bの幣原喜重郎は若槻内閣の外相として協調外交を推進し、幣原外交と呼ばれました。<br>
-Cの原敬は初の本格的政党内閣を組織した首相です。<br>
-Dの陸奥宗光は日清戦争時の外相です。
-</span>
-</div>
-</div>
+        <!-- Q5 -->
+        <div class="question" id="q5-modern">
+          <p>問5. 1918年に全国に広がり、寺内正毅内閣の総辞職の原因となった社会運動は何か。</p>
+          <ol>
+            <li data-correct="false">A. 足尾銅山鉱毒事件</li>
+            <li data-correct="true">B. 米騒動</li>
+            <li data-correct="false">C. 大正デモクラシー運動</li>
+            <li data-correct="false">D. 小作争議</li>
+          </ol>
+          <div class="answer-reveal">
+            正解: B<br>
+            <span class="explanation">【解説】Bは米価高騰が原因の全国的騒動。Aは公害事件。Cは潮流の総称。Dは米騒動後に増加。</span>
+          </div>
+        </div>
 
-<!-- Question 7 -->
-<div class="question" id="q7-modern">
-<p>問7. 1928年にパリで調印された、国際紛争解決のための戦争を放棄する条約は何か。</p>
-<ol>
-<li data-correct="false">A. 日英同盟</li>
-<li data-correct="false">B. 四カ国条約</li>
-<li data-correct="true">C. 不戦条約</li>
-<li data-correct="false">D. 日ソ中立条約</li>
-</ol>
-<div class="answer-reveal">
-正解: C<br>
-<span class="explanation">
-【解説】<br>
-Aの日英同盟は明治時代に締結されました。<br>
-Bの四カ国条約はワシントン会議で締結され、日英同盟に代わるものでした。<br>
-Cの不戦条約（ケロッグ＝ブリアン協定）は、田中義一内閣が調印しました。<br>
-Dの日ソ中立条約は第二次世界大戦中に日本とソ連が結んだ条約です。
-</span>
-</div>
-</div>
-</div>
-<button class="button mt-6" onclick="showMCQAnswers()">共通テスト形式問題の解答を表示</button>
-<div id="all-mcq-answers" class="answer-reveal mt-4"></div>
-</section>
+        <!-- Q6 -->
+        <div class="question" id="q6-modern">
+          <p>問6. 1920年代に日本の外交方針を協調路線に転換し、中国国内不干渉の立場をとった外相は誰か。</p>
+          <ol>
+            <li data-correct="false">A. 田中義一</li>
+            <li data-correct="true">B. 幣原喜重郎</li>
+            <li data-correct="false">C. 原敬</li>
+            <li data-correct="false">D. 陸奥宗光</li>
+          </ol>
+          <div class="answer-reveal">
+            正解: B<br>
+            <span class="explanation">【解説】Bは幣原外交で協調路線。Aは大陸政策を推進。Cは首相。Dは日清戦争時の外相。</span>
+          </div>
+        </div>
 
-<section id="section-fillin" class="mb-10 card p-6">
-<h2 class="text-3xl font-bold mb-6 section-title text-gray-800">7. 穴埋め問題</h2>
-<div class="fill-in-questions-container">
-<!-- Fill-in Question 1 -->
-<div class="fill-in-question" id="fiq1-modern">
-<p>1. 明治時代末期に、元老の推薦により政局を主導した桂太郎と（<span class="blank-spot" data-correct-answer="西園寺公望">_______</span>）の交互内閣の時代を桂園時代と呼ぶ。</p>
-<div class="fill-in-answer-reveal">
-正解: <span class="correct-word">西園寺公望</span><br>
-<span class="explanation">【解説】西園寺公望は立憲政友会総裁でした。</span>
-</div>
-</div>
-<!-- Fill-in Question 2 -->
-<div class="fill-in-question" id="fiq2-modern">
-<p>2. 第2次西園寺内閣の倒閣の原因となった、陸相（<span class="blank-spot" data-correct-answer="上原勇作">_______</span>）による陸軍2個師団増設要求と帷幄上奏権の行使は、軍部の政治介入を示す出来事であった。</p>
-<div class="fill-in-answer-reveal">
-正解: <span class="correct-word">上原勇作</span><br>
-<span class="explanation">【解説】上原勇作が単独辞職したことで、内閣は総辞職に追い込まれました。</span>
-</div>
-</div>
-<!-- Fill-in Question 3 -->
-<div class="fill-in-question" id="fiq3-modern">
-<p>3. 第一次護憲運動で「閥族打破、憲政擁護」をスローガンに中心的な役割を果たした人物に、立憲政友会の尾崎行雄と立憲国民党の（<span class="blank-spot" data-correct-answer="犬養毅">_______</span>）がいる。</p>
-<div class="fill-in-answer-reveal">
-正解: <span class="correct-word">犬養毅</span><br>
-<span class="explanation">【解説】両者は民衆とともに大規模な運動を展開しました。</span>
-</div>
-</div>
-<!-- Fill-in Question 4 -->
-<div class="fill-in-question" id="fiq4-modern">
-<p>4. 第一次世界大戦中に、日本が中国に対して提出した、日本の権益拡大を目的とした要求を（<span class="blank-spot" data-correct-answer="二十一カ条要求">_______</span>）と呼ぶ。</p>
-<div class="fill-in-answer-reveal">
-正解: <span class="correct-word">二十一カ条要求</span><br>
-<span class="explanation">【解説】この要求は中国の反日感情を高めました。</span>
-</div>
-</div>
-<!-- Fill-in Question 5 -->
-<div class="fill-in-question" id="fiq5-modern">
-<p>5. 1918年に米価高騰をきっかけに全国で発生し、寺内正毅内閣を総辞職に追い込んだ社会運動は（<span class="blank-spot" data-correct-answer="米騒動">_______</span>）である。</p>
-<div class="fill-in-answer-reveal">
-正解: <span class="correct-word">米騒動</span><br>
-<span class="explanation">【解説】この後、原敬が初の本格的政党内閣を組織しました。</span>
-</div>
-</div>
-<!-- Fill-in Question 6 -->
-<div class="fill-in-question" id="fiq6-modern">
-<p>6. 1925年に制定され、25歳以上の男子に選挙権を与えた法律は（<span class="blank-spot" data-correct-answer="普通選挙法">_______</span>）である。</p>
-<div class="fill-in-answer-reveal">
-正解: <span class="correct-word">普通選挙法</span><br>
-<span class="explanation">【解説】これにより、日本の政治は国民の意向がより反映されるようになりました。</span>
-</div>
-</div>
-<!-- Fill-in Question 7 -->
-<div class="fill-in-question" id="fiq7-modern">
-<p>7. 1925年に普通選挙法と同時に制定され、社会主義運動や共産主義運動を取り締まるために利用された法律は（<span class="blank-spot" data-correct-answer="治安維持法">_______</span>）である。</p>
-<div class="fill-in-answer-reveal">
-正解: <span class="correct-word">治安維持法</span><br>
-<span class="explanation">【解説】これにより、国民の自由な言論や活動が制限されました。</span>
-</div>
-</div>
-<!-- Fill-in Question 8 -->
-<div class="fill-in-question" id="fiq8-modern">
-<p>8. 治安維持法の施行と同時に全国に配置された、思想犯を取り締まるための警察組織は（<span class="blank-spot" data-correct-answer="特別高等警察">_______</span>）である。</p>
-<div class="fill-in-answer-reveal">
-正解: <span class="correct-word">特別高等警察</span><br>
-<span class="explanation">【解説】「特高」と略称され、多くの人々の自由を抑圧しました。</span>
-</div>
-</div>
-<!-- Fill-in Question 9 -->
-<div class="fill-in-question" id="fiq9-modern">
-<p>9. 1926年に国民党の蒋介石が、中国統一のために開始した軍事行動を（<span class="blank-spot" data-correct-answer="北伐">_______</span>）と呼ぶ。</p>
-<div class="fill-in-answer-reveal">
-正解: <span class="correct-word">北伐</span><br>
-<span class="explanation">【解説】この動きに対し、日本は山東出兵を行いました。</span>
-</div>
-</div>
-<!-- Fill-in Question 10 -->
-<div class="fill-in-question" id="fiq10-modern">
-<p>10. 田中義一内閣が、北伐に対応するために日本居留民保護を口実に山東省へ派兵した軍事行動を（<span class="blank-spot" data-correct-answer="山東出兵">_______</span>）と呼ぶ。</p>
-<div class="fill-in-answer-reveal">
-正解: <span class="correct-word">山東出兵</span><br>
-<span class="explanation">【解説】第二次出兵時には済南事件が発生しました。</span>
-</div>
-</div>
-</div>
-<button class="button mt-6" onclick="showFillInAnswers()">穴埋め問題の解答を表示</button>
-<div id="all-fill-in-answers" class="answer-reveal mt-4"></div>
-</section>
+        <!-- Q7 -->
+        <div class="question" id="q7-modern">
+          <p>問7. 1928年にパリで調印された、国際紛争解決のための戦争を放棄する条約は何か。</p>
+          <ol>
+            <li data-correct="false">A. 日英同盟</li>
+            <li data-correct="false">B. 四カ国条約</li>
+            <li data-correct="true">C. 不戦条約</li>
+            <li data-correct="false">D. 日ソ中立条約</li>
+          </ol>
+          <div class="answer-reveal">
+            正解: C<br>
+            <span class="explanation">【解説】Bはワシントン会議の合意。Cはケロッグ＝ブリアン協定。A/Dは別件。</span>
+          </div>
+        </div>
+      </div>
 
-<!-- もっと詳しくセクション (AI/キャラクター Q&A 機能を追加) -->
-<section id="section-more-details" class="mb-10 card p-6">
-<h2 class="text-3xl font-bold mb-6 section-title text-gray-800">8. もっと詳しく - <span id="qa-section-title-char">シャア・アズナブル</span>に質問してみよう！</h2>
-<p class="text-gray-700 leading-relaxed mb-4" id="qa-section-description">
-大正時代〜昭和初期の歴史について、さらに知りたいことがあれば、以下のテキストボックスに質問を入力して「質問する」ボタンをクリックしてください。このシャア・アズナブルが、あなたの疑問に答えます。歴史の真実を、見せてもらおうか！
-</p>
+      <button class="button mt-6" id="btn-show-mcq-answers" type="button">共通テスト形式問題の解答を表示</button>
+      <div id="all-mcq-answers" class="answer-reveal mt-4"></div>
+    </section>
 
-<div class="ai-qa-section">
-<textarea id="ai-question-input" rows="5" placeholder="例: 大正デモクラシーは日本の社会にどのような影響を与えましたか？"></textarea>
-<button class="button" onclick="askAI()">質問する</button>
-<div id="loading-indicator" class="loading-indicator">シャア・アズナブルが回答を生成中です...モビルスーツの３倍の速度でな！</div>
-<div id="ai-response-area" class="ai-response-area">
-<p>シャア・アズナブルからの回答がここに表示されます。フフ、愚かな質問はするなよ。</p>
-</div>
-</div>
-</section>
+    <section id="section-fillin" class="mb-10 card p-6">
+      <h2 class="text-3xl font-bold mb-6 section-title text-gray-800">7. 穴埋め問題</h2>
+      <div class="fill-in-questions-container">
+        <!-- 1 -->
+        <div class="fill-in-question" id="fiq1-modern">
+          <p>1. 明治時代末期に、元老の推薦により政局を主導した桂太郎と（<span class="blank-spot" data-correct-answer="西園寺公望">_______</span>）の交互内閣の時代を桂園時代と呼ぶ。</p>
+          <div class="fill-in-answer-reveal">
+            正解: <span class="correct-word">西園寺公望</span><br>
+            <span class="explanation">【解説】西園寺公望は立憲政友会総裁。</span>
+          </div>
+        </div>
+        <!-- 2 -->
+        <div class="fill-in-question" id="fiq2-modern">
+          <p>2. 第2次西園寺内閣の倒閣の原因となった、陸相（<span class="blank-spot" data-correct-answer="上原勇作">_______</span>）による陸軍2個師団増設要求と帷幄上奏権の行使は、軍部の政治介入を示す出来事であった。</p>
+          <div class="fill-in-answer-reveal">
+            正解: <span class="correct-word">上原勇作</span><br>
+            <span class="explanation">【解説】上原勇作の単独辞職で内閣は総辞職。</span>
+          </div>
+        </div>
+        <!-- 3 -->
+        <div class="fill-in-question" id="fiq3-modern">
+          <p>3. 第一次護憲運動で「閥族打破、憲政擁護」をスローガンに中心的な役割を果たした人物に、立憲政友会の尾崎行雄と立憲国民党の（<span class="blank-spot" data-correct-answer="犬養毅">_______</span>）がいる。</p>
+          <div class="fill-in-answer-reveal">
+            正解: <span class="correct-word">犬養毅</span><br>
+            <span class="explanation">【解説】両者は民衆とともに大規模運動を展開。</span>
+          </div>
+        </div>
+        <!-- 4 -->
+        <div class="fill-in-question" id="fiq4-modern">
+          <p>4. 第一次世界大戦中に、日本が中国に対して提出した、日本の権益拡大を目的とした要求を（<span class="blank-spot" data-correct-answer="二十一カ条要求">_______</span>）と呼ぶ。</p>
+          <div class="fill-in-answer-reveal">
+            正解: <span class="correct-word">二十一カ条要求</span><br>
+            <span class="explanation">【解説】これにより中国の反日感情が高まった。</span>
+          </div>
+        </div>
+        <!-- 5 -->
+        <div class="fill-in-question" id="fiq5-modern">
+          <p>5. 1918年に米価高騰をきっかけに全国で発生し、寺内正毅内閣を総辞職に追い込んだ社会運動は（<span class="blank-spot" data-correct-answer="米騒動">_______</span>）である。</p>
+          <div class="fill-in-answer-reveal">
+            正解: <span class="correct-word">米騒動</span><br>
+            <span class="explanation">【解説】その後、原敬が政党内閣を組織。</span>
+          </div>
+        </div>
+        <!-- 6 -->
+        <div class="fill-in-question" id="fiq6-modern">
+          <p>6. 1925年に制定され、25歳以上の男子に選挙権を与えた法律は（<span class="blank-spot" data-correct-answer="普通選挙法">_______</span>）である。</p>
+          <div class="fill-in-answer-reveal">
+            正解: <span class="correct-word">普通選挙法</span><br>
+            <span class="explanation">【解説】国民の意思反映が強まった。</span>
+          </div>
+        </div>
+        <!-- 7 -->
+        <div class="fill-in-question" id="fiq7-modern">
+          <p>7. 1925年に普通選挙法と同時に制定され、社会主義運動や共産主義運動を取り締まるために利用された法律は（<span class="blank-spot" data-correct-answer="治安維持法">_______</span>）である。</p>
+          <div class="fill-in-answer-reveal">
+            正解: <span class="correct-word">治安維持法</span><br>
+            <span class="explanation">【解説】言論・活動の自由を制限。</span>
+          </div>
+        </div>
+        <!-- 8 -->
+        <div class="fill-in-question" id="fiq8-modern">
+          <p>8. 治安維持法の施行と同時に全国に配置された、思想犯を取り締まるための警察組織は（<span class="blank-spot" data-correct-answer="特別高等警察">_______</span>）である。</p>
+          <div class="fill-in-answer-reveal">
+            正解: <span class="correct-word">特別高等警察</span><br>
+            <span class="explanation">【解説】通称「特高」。</span>
+          </div>
+        </div>
+        <!-- 9 -->
+        <div class="fill-in-question" id="fiq9-modern">
+          <p>9. 1926年に国民党の蒋介石が、中国統一のために開始した軍事行動を（<span class="blank-spot" data-correct-answer="北伐">_______</span>）と呼ぶ。</p>
+          <div class="fill-in-answer-reveal">
+            正解: <span class="correct-word">北伐</span><br>
+            <span class="explanation">【解説】日本は山東出兵で対応。</span>
+          </div>
+        </div>
+        <!-- 10 -->
+        <div class="fill-in-question" id="fiq10-modern">
+          <p>10. 田中義一内閣が、北伐に対応するために日本居留民保護を口実に山東省へ派兵した軍事行動を（<span class="blank-spot" data-correct-answer="山東出兵">_______</span>）と呼ぶ。</p>
+          <div class="fill-in-answer-reveal">
+            正解: <span class="correct-word">山東出兵</span><br>
+            <span class="explanation">【解説】第二次出兵時に済南事件が発生。</span>
+          </div>
+        </div>
+      </div>
 
-<footer class="text-center mt-10 pt-5 border-t-2 border-gray-200 text-gray-600">
-<p>&copy; 2025 大正時代〜昭和初期学習サイト</p>
-</footer>
-</div>
+      <button class="button mt-6" id="btn-show-fill-answers" type="button">穴埋め問題の解答を表示</button>
+      <div id="all-fill-in-answers" class="answer-reveal mt-4"></div>
+    </section>
 
-<!-- ページトップへ戻るボタン -->
-<a href="#" id="back-to-top" class="fixed bottom-4 right-4 bg-green-500 text-white p-3 rounded-full shadow-lg hover:bg-green-600 focus:ring-2 focus:ring-green-700 focus:ring-opacity-75">
-↑ トップへ
-</a>
+    <section id="section-more-details" class="mb-10 card p-6">
+      <h2 class="text-3xl font-bold mb-6 section-title text-gray-800">8. もっと詳しく - <span id="qa-section-title-char">シャア・アズナブル</span>に質問してみよう！</h2>
+      <p class="text-gray-700 leading-relaxed mb-4" id="qa-section-description">
+        大正時代〜昭和初期の歴史について、さらに知りたいことがあれば、以下のテキストボックスに質問を入力して「質問する」ボタンをクリックしてください。このシャア・アズナブルが、あなたの疑問に答えます。歴史の真実を、見せてもらおうか！
+      </p>
+      <div class="ai-qa-section">
+        <textarea id="ai-question-input" rows="5" placeholder="例: 大正デモクラシーは日本の社会にどのような影響を与えましたか？"></textarea>
+        <button class="button" id="btn-ask" type="button">質問する</button>
+        <div id="loading-indicator" class="loading-indicator">シャア・アズナブルが回答を生成中です...モビルスーツの３倍の速度でな！</div>
+        <div id="ai-response-area" class="ai-response-area" aria-live="polite">
+          <p>シャア・アズナブルからの回答がここに表示されます。フフ、愚かな質問はするなよ。</p>
+        </div>
+      </div>
+      <p class="text-xs text-gray-500 mt-2">※ この解説ボットは外部APIを使用せず、ページ内の知識ベースにもとづいて回答します。</p>
+    </section>
 
-<script>
-    // MCQ (Multiple Choice Question) functions
-    let correctMCQAnswers = 0; // 正解数をトラッキングする変数
-    const totalMCQQuestions = document.querySelectorAll('.question').length; // 全MCQ問題数
+    <footer class="text-center mt-10 pt-5 border-t-2 border-gray-200 text-gray-600">
+      <p>&copy; 2025 大正時代〜昭和初期学習サイト</p>
+    </footer>
+  </div>
 
-    document.querySelectorAll('.question ol li').forEach(item => {
-        item.addEventListener('click', event => {
-            const selectedLi = event.target;
-            const questionDiv = selectedLi.closest('.question');
-            const answerReveal = questionDiv.querySelector('.answer-reveal');
-            const allOptions = questionDiv.querySelectorAll('ol li');
+  <!-- ページトップへ戻る -->
+  <a href="#" id="back-to-top" class="fixed bottom-4 right-4 bg-green-500 text-white p-3 rounded-full shadow-lg hover:bg-green-600 focus:ring-2 focus:ring-green-700 focus:ring-opacity-75" aria-label="ページトップへ戻る">↑</a>
 
-            // この問題が既に回答済みかどうかを確認
-            if (questionDiv.dataset.answered === 'true') {
-                return; // 回答済みなら何もしない
-            }
-
-            // 回答済みとしてマーク
-            questionDiv.dataset.answered = 'true';
-
-            // 以降のクリックを無効化
-            allOptions.forEach(option => option.style.pointerEvents = 'none');
-
-            // 以前のスタイルの削除
-            allOptions.forEach(option => {
-                option.classList.remove('correct-answer-li', 'wrong-answer-li');
-            });
-
-            if (selectedLi.dataset.correct === 'true') {
-                selectedLi.classList.add('correct-answer-li');
-                correctMCQAnswers++; // 正解数を増やす
-            } else {
-                selectedLi.classList.add('wrong-answer-li');
-                // 間違った選択肢が選ばれた場合、正解をハイライト表示
-                questionDiv.querySelector('li[data-correct="true"]').classList.add('correct-answer-li');
-            }
-
-            // 回答と解説を表示
-            answerReveal.style.display = 'block';
-            updateMCQProgress(); // プログレスを更新
-        });
-    });
-
-    // MCQプログレストラッカーを更新する関数
-    function updateMCQProgress() {
-        document.getElementById('mcq-progress').textContent = `正解数: ${correctMCQAnswers} / ${totalMCQQuestions}`;
-    }
-
-    // 全MCQの解答を表示する関数
-    function showMCQAnswers() {
-        const allQuestions = document.querySelectorAll('.question');
-        let allAnswersText = '<h3>全問題の解答と解説</h3>';
-
-        allQuestions.forEach((question, index) => {
-            const questionText = question.querySelector('p').textContent;
-            const correctAnswerLi = question.querySelector('li[data-correct="true"]');
-            const correctAnswerLetter = String.fromCharCode(65 + Array.from(question.querySelector('ol').children).indexOf(correctAnswerLi));
-            const explanationText = question.querySelector('.answer-reveal .explanation').innerHTML;
-
-            // 全ての選択肢のクリックを無効化
-            allOptions.forEach(option => option.style.pointerEvents = 'none');
-
-            // 正解のスタイルを適用
-            allOptions.forEach(option => option.classList.remove('correct-answer-li', 'wrong-answer-li'));
-            if (correctAnswerLi) { // 正しい解答が存在する場合のみ
-                correctAnswerLi.classList.add('correct-answer-li');
-            }
-
-            // 個別の解答表示も表示状態にする
-            question.querySelector('.answer-reveal').style.display = 'block';
-
-            allAnswersText += `
-<div class="mt-4 p-4 card">
-<p class="font-bold text-gray-800">${questionText}</p>
-<p class="font-bold text-green-700">正解: ${correctAnswerLetter}. ${correctAnswerLi ? correctAnswerLi.textContent : 'N/A'}</p>
-<div class="explanation text-gray-700">${explanationText}</div>
-</div>
-`;
-        });
-        document.getElementById('all-mcq-answers').innerHTML = allAnswersText;
-        document.getElementById('all-mcq-answers').style.display = 'block';
-
-        // 全ての解答を表示した後、プログレスをリセット（または最終結果を表示）
-        correctMCQAnswers = 0; // 全て表示されたらリセット
-        updateMCQProgress();
-    }
-
-    // Fill-in-the-blank functions
-    document.querySelectorAll('.fill-in-question .blank-spot').forEach(spot => {
-        spot.addEventListener('click', event => {
-            const blankSpot = event.target;
-            const fillInQuestionDiv = blankSpot.closest('.fill-in-question');
-            const answerReveal = fillInQuestionDiv.querySelector('.fill-in-answer-reveal');
-
-            // 解答の表示/非表示を切り替え
-            if (answerReveal.style.display === 'block') {
-                answerReveal.style.display = 'none';
-                blankSpot.textContent = '_______'; // 非表示にする場合、空白をリセット
-            } else {
-                answerReveal.style.display = 'block';
-                blankSpot.textContent = blankSpot.dataset.correctAnswer; // 空白を正解で埋める
-            }
-        });
-    });
-
-    // 全ての穴埋め問題の解答を表示する関数
-    function showFillInAnswers() {
-        const allFillInQuestions = document.querySelectorAll('.fill-in-question');
-        let allAnswersText = '<h3>全問題の解答と解説</h3>';
-
-        allFillInQuestions.forEach((question, index) => {
-            const questionTextElement = question.querySelector('p');
-            const blankSpot = question.querySelector('.blank-spot');
-            const correctAnswer = blankSpot.dataset.correctAnswer;
-            const explanationText = question.querySelector('.explanation').innerHTML;
-
-            // 正解で空白を更新
-            blankSpot.textContent = correctAnswer;
-            question.querySelector('.fill-in-answer-reveal').style.display = 'block'; // 個別の解答表示も表示状態にする
-
-            // 空白が埋められた状態で問題文を再構築
-            const fullQuestionText = questionTextElement.textContent.replace('_______', correctAnswer);
-
-            allAnswersText += `
-<div class="mt-4 p-4 card">
-<p class="font-bold text-gray-800">${fullQuestionText}</p>
-<p class="font-bold text-green-700">正解: <span class="correct-word">${correctAnswer}</span></p>
-<div class="explanation text-gray-700">${explanationText}</div>
-</div>
-`;
-        });
-        document.getElementById('all-fill-in-answers').innerHTML = allAnswersText;
-        document.getElementById('all-fill-in-answers').style.display = 'block';
-    }
-
-    // ページトップへ戻るボタンの表示/非表示
-    const backToTopButton = document.getElementById('back-to-top');
-
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 300) { // 300pxスクロールしたら表示
-            backToTopButton.style.display = 'block';
-        } else {
-            backToTopButton.style.display = 'none';
-        }
-    });
-
-
-    // AI質問応答機能のモード管理
-    const modes = ['char', 'amuro', 'normal'];
-    let currentModeIndex = 0; // 0 for 'char', 1 for 'amuro', 2 for 'normal'
-    let currentMode = modes[currentModeIndex]; // 初期モードを設定
+  <script>
+    // ========== 状態 ==========
+    let correctMCQAnswers = 0;
+    const mcqContainer = document.querySelector('#section-mcq .questions-container');
+    const mcqQuestions = mcqContainer.querySelectorAll('.question');
+    const totalMCQQuestions = mcqQuestions.length;
 
     const modeToggleButton = document.getElementById('mode-toggle-button');
     const currentModeDisplay = document.getElementById('current-mode-display');
@@ -820,165 +477,312 @@ Dの日ソ中立条約は第二次世界大戦中に日本とソ連が結んだ�
     const loadingIndicator = document.getElementById('loading-indicator');
     const aiResponseArea = document.getElementById('ai-response-area');
 
+    const modes = ['char', 'amuro', 'normal']; // シャア → アムロ → 通常
+    let currentModeIndex = 0;
 
+    // ========== ユーティリティ ==========
+    function updateMCQProgress(textOverride) {
+      const el = document.getElementById('mcq-progress');
+      el.textContent = textOverride || `正解数: ${correctMCQAnswers} / ${totalMCQQuestions}`;
+    }
+
+    function smoothScrollTop(e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ========== MCQ ==========
+    function initMCQ() {
+      mcqQuestions.forEach(question => {
+        const options = question.querySelectorAll('ol li');
+        options.forEach(option => {
+          option.addEventListener('click', () => {
+            // すでに回答済みなら無視
+            if (question.dataset.answered === 'true') return;
+            question.dataset.answered = 'true';
+
+            // すべての選択肢をクリック不可
+            options.forEach(o => o.style.pointerEvents = 'none');
+
+            // スタイル初期化
+            options.forEach(o => o.classList.remove('correct-answer-li', 'wrong-answer-li'));
+
+            if (option.dataset.correct === 'true') {
+              option.classList.add('correct-answer-li');
+              correctMCQAnswers++;
+            } else {
+              option.classList.add('wrong-answer-li');
+              const correctLi = question.querySelector('li[data-correct="true"]');
+              if (correctLi) correctLi.classList.add('correct-answer-li');
+            }
+
+            // 解説表示
+            const answerReveal = question.querySelector('.answer-reveal');
+            if (answerReveal) answerReveal.style.display = 'block';
+
+            updateMCQProgress();
+          });
+        });
+      });
+
+      updateMCQProgress();
+    }
+
+    function showMCQAnswers() {
+      const allQuestions = document.querySelectorAll('#section-mcq .question');
+      let html = '<h3 class="text-xl font-bold mb-2">全問題の解答と解説</h3>';
+
+      allQuestions.forEach(q => {
+        const qText = q.querySelector('p')?.textContent ?? '';
+        const list = q.querySelector('ol');
+        const options = list ? Array.from(list.children) : [];
+        const correctLi = q.querySelector('li[data-correct="true"]');
+        const correctIndex = correctLi ? options.indexOf(correctLi) : -1;
+        const letter = correctIndex >= 0 ? String.fromCharCode(65 + correctIndex) : 'N/A';
+        const explanationHTML = q.querySelector('.answer-reveal .explanation')?.innerHTML ?? '';
+
+        // すべてクリック不可に
+        options.forEach(o => o.style.pointerEvents = 'none');
+        // 見た目を正解ハイライトに
+        options.forEach(o => o.classList.remove('correct-answer-li', 'wrong-answer-li'));
+        if (correctLi) correctLi.classList.add('correct-answer-li');
+
+        // 個別の解答も開く
+        const ar = q.querySelector('.answer-reveal');
+        if (ar) ar.style.display = 'block';
+
+        html += `
+          <div class="mt-4 p-4 card">
+            <p class="font-bold text-gray-800">${qText}</p>
+            <p class="font-bold text-green-700">正解: ${letter}. ${correctLi ? correctLi.textContent : 'N/A'}</p>
+            <div class="explanation text-gray-700">${explanationHTML}</div>
+          </div>
+        `;
+      });
+
+      const out = document.getElementById('all-mcq-answers');
+      out.innerHTML = html;
+      out.style.display = 'block';
+      updateMCQProgress('全解答を表示しました');
+    }
+
+    // ========== 穴埋め ==========
+    function initFillIn() {
+      document.querySelectorAll('.fill-in-question .blank-spot').forEach(spot => {
+        spot.addEventListener('click', () => {
+          const box = spot.closest('.fill-in-question');
+          const reveal = box.querySelector('.fill-in-answer-reveal');
+          if (reveal.style.display === 'block') {
+            reveal.style.display = 'none';
+            spot.textContent = '_______';
+          } else {
+            reveal.style.display = 'block';
+            spot.textContent = spot.dataset.correctAnswer;
+          }
+        });
+      });
+    }
+
+    function showFillInAnswers() {
+      const items = document.querySelectorAll('.fill-in-question');
+      let html = '<h3 class="text-xl font-bold mb-2">全問題の解答と解説</h3>';
+
+      items.forEach(item => {
+        const p = item.querySelector('p');
+        const blank = item.querySelector('.blank-spot');
+        const correct = blank?.dataset.correctAnswer ?? '';
+        const exp = item.querySelector('.fill-in-answer-reveal .explanation')?.innerHTML ?? '';
+
+        // 表示を正解に更新
+        if (blank) blank.textContent = correct;
+        const reveal = item.querySelector('.fill-in-answer-reveal');
+        if (reveal) reveal.style.display = 'block';
+
+        const full = p ? p.textContent.replace('_______', correct) : '';
+
+        html += `
+          <div class="mt-4 p-4 card">
+            <p class="font-bold text-gray-800">${full}</p>
+            <p class="font-bold text-green-700">正解: <span class="correct-word">${correct}</span></p>
+            <div class="explanation text-gray-700">${exp}</div>
+          </div>
+        `;
+      });
+
+      const out = document.getElementById('all-fill-in-answers');
+      out.innerHTML = html;
+      out.style.display = 'block';
+    }
+
+    // ========== ペルソナ＆ローカル解説（外部APIなし） ==========
     function updateModeUI() {
-        currentMode = modes[currentModeIndex]; // 現在のモードを更新
-
-        if (currentMode === 'char') {
-            currentModeDisplay.textContent = '現在のモード: シャア・アズナブル';
-            modeToggleButton.textContent = 'アムロ・レイモードに切り替える';
-            qaSectionTitle.textContent = 'シャア・アズナブル';
-            qaSectionDescription.innerHTML = '大正時代〜昭和初期の歴史について、さらに知りたいことがあれば、以下のテキストボックスに質問を入力して「質問する」ボタンをクリックしてください。このシャア・アズナブルが、あなたの疑問に答えます。歴史の真実を、見せてもらおうか！';
-            loadingIndicator.textContent = 'シャア・アズナブルが回答を生成中です...モビルスーツの３倍の速度でな！';
-            aiResponseArea.innerHTML = '<p>シャア・アズナブルからの回答がここに表示されます。フフ、愚かな質問はするなよ。</p>';
-        } else if (currentMode === 'amuro') {
-            currentModeDisplay.textContent = '現在のモード: アムロ・レイ';
-            modeToggleButton.textContent = '通常モードに切り替える';
-            qaSectionTitle.textContent = 'アムロ・レイ';
-            qaSectionDescription.innerHTML = '大正時代〜昭和初期の歴史について、さらに知りたいことがあれば、以下のテキストボックスに質問を入力して「質問する」ボタンをクリックしてください。僕、アムロ・レイが、あなたの疑問に答えます。えっと、僕にわかる範囲で、ですが…';
-            loadingIndicator.textContent = 'アムロ・レイが回答を準備中です...できるだけ正確に。';
-            aiResponseArea.innerHTML = '<p>アムロ・レイからの回答がここに表示されます。えっと、質問はありますか？</p>';
-        } else { // currentMode === 'normal'
-            currentModeDisplay.textContent = '現在のモード: 通常';
-            modeToggleButton.textContent = 'シャア・アズナブルモードに切り替える';
-            qaSectionTitle.textContent = '質問応答';
-            qaSectionDescription.innerHTML = '大正時代〜昭和初期の歴史について、さらに知りたいことがあれば、以下のテキストボックスに質問を入力して「質問する」ボタンをクリックしてください。客観的な情報を提供します。';
-            loadingIndicator.textContent = '回答を生成中です...';
-            aiResponseArea.innerHTML = '<p>回答がここに表示されます。</p>';
-        }
+      const mode = modes[currentModeIndex];
+      if (mode === 'char') {
+        currentModeDisplay.textContent = '現在のモード: シャア・アズナブル';
+        modeToggleButton.textContent = 'アムロ・レイモードに切り替える';
+        qaSectionTitle.textContent = 'シャア・アズナブル';
+        qaSectionDescription.innerHTML = '大正時代〜昭和初期の歴史について、さらに知りたいことがあれば、以下のテキストボックスに質問を入力して「質問する」ボタンをクリックしてください。このシャア・アズナブルが、あなたの疑問に答えます。歴史の真実を、見せてもらおうか！';
+        loadingIndicator.textContent = 'シャア・アズナブルが回答を生成中です...モビルスーツの３倍の速度でな！';
+        aiResponseArea.innerHTML = '<p>シャア・アズナブルからの回答がここに表示されます。フフ、愚かな質問はするなよ。</p>';
+      } else if (mode === 'amuro') {
+        currentModeDisplay.textContent = '現在のモード: アムロ・レイ';
+        modeToggleButton.textContent = '通常モードに切り替える';
+        qaSectionTitle.textContent = 'アムロ・レイ';
+        qaSectionDescription.innerHTML = '大正時代〜昭和初期の歴史について、さらに知りたいことがあれば、以下のテキストボックスに質問を入力して「質問する」ボタンをクリックしてください。僕、アムロ・レイが、あなたの疑問に答えます。えっと、僕にわかる範囲で、ですが…';
+        loadingIndicator.textContent = 'アムロ・レイが回答を準備中です...できるだけ正確に。';
+        aiResponseArea.innerHTML = '<p>アムロ・レイからの回答がここに表示されます。えっと、質問はありますか？</p>';
+      } else {
+        currentModeDisplay.textContent = '現在のモード: 通常';
+        modeToggleButton.textContent = 'シャア・アズナブルモードに切り替える';
+        qaSectionTitle.textContent = '質問応答';
+        qaSectionDescription.innerHTML = '大正時代〜昭和初期の歴史について、さらに知りたいことがあれば、以下のテキストボックスに質問を入力して「質問する」ボタンをクリックしてください。客観的な情報を提供します。';
+        loadingIndicator.textContent = '回答を生成中です...';
+        aiResponseArea.innerHTML = '<p>回答がここに表示されます。</p>';
+      }
     }
 
     function toggleMode() {
-        currentModeIndex = (currentModeIndex + 1) % modes.length;
-        updateModeUI();
+      currentModeIndex = (currentModeIndex + 1) % modes.length;
+      updateModeUI();
     }
 
+    // 簡易ナレッジベース（キーワード → 回答＋参考URL）
+    const knowledgeBase = [
+      {
+        keywords: ['大正デモクラシー','デモクラシー','普通選挙'],
+        answer: '大正デモクラシーは、政党政治の進展と市民層の台頭を背景に、普通選挙法（1925）による選挙権拡大や、言論・教育・労働運動の活発化が進んだ潮流です。ただし同年に治安維持法が制定され、自由化と弾圧が併存しました。',
+        sources: [
+          {title:'普通選挙法（日本） - Wikipedia', url:'https://ja.wikipedia.org/wiki/%E6%99%AE%E9%80%9A%E9%81%B8%E6%8C%99%E6%B3%95_(%E6%97%A5%E6%9C%AC)'},
+          {title:'治安維持法 - Wikipedia', url:'https://ja.wikipedia.org/wiki/%E6%B2%BB%E5%AE%89%E7%B6%AD%E6%8C%81%E6%B3%95'}
+        ]
+      },
+      {
+        keywords: ['二十一カ条要求','対華二十一カ条','中国','1915'],
+        answer: '二十一カ条要求（1915）は、日本が第一次世界大戦中に中国に提示した不平等な要求で、山東省のドイツ権益継承など日本の権益拡大を狙いました。中国国内の反日感情を高め、国際的批判も招きました。',
+        sources: [
+          {title:'対華二十一か条要求 - Wikipedia', url:'https://ja.wikipedia.org/wiki/%E5%AF%BE%E8%8F%AF%E4%BA%8C%E5%8D%81%E4%B8%80%E3%81%8B%E6%9D%A1%E8%A6%81%E6%B1%82'}
+        ]
+      },
+      {
+        keywords: ['米騒動','1918','寺内正毅'],
+        answer: '1918年の米騒動は、米価高騰への不満から富山県の主婦らの行動を発端に全国へ広がった騒擾で、寺内内閣を総辞職に追い込み、のちの政党内閣成立へと環境を整えました。',
+        sources: [
+          {title:'米騒動 - Wikipedia', url:'https://ja.wikipedia.org/wiki/%E7%B1%B3%E9%A8%92%E5%8B%95'}
+        ]
+      },
+      {
+        keywords: ['ワシントン会議','四カ国条約','九カ国条約','海軍軍縮'],
+        answer: 'ワシントン会議（1921–22）は、太平洋・中国問題と海軍軍縮を議題とした国際会議。四カ国条約で日英同盟は終了し、九カ国条約で中国の門戸開放・機会均等が確認、海軍軍縮条約で主力艦保有比率が取り決められました。',
+        sources: [
+          {title:'ワシントン会議 - Wikipedia', url:'https://ja.wikipedia.org/wiki/%E3%83%AF%E3%82%B7%E3%83%B3%E3%83%88%E3%83%B3%E5%9B%BD%E9%9A%9B%E4%BC%9A%E8%AD%B0'}
+        ]
+      },
+      {
+        keywords: ['幣原喜重郎','幣原外交','若槻','協調外交','不干渉'],
+        answer: '幣原喜重郎の協調外交は、国際協調と中国内政不干渉を重視する方針で、対立よりも通商関係の安定化を狙いました。武力での既得権維持に傾く田中義一内閣とは対照的でした。',
+        sources: [
+          {title:'幣原喜重郎 - Wikipedia', url:'https://ja.wikipedia.org/wiki/%E5%B9%A3%E5%8E%9F%E5%96%9C%E9%87%8D%E9%83%8E'}
+        ]
+      },
+      {
+        keywords: ['山東出兵','済南事件','1928','田中義一'],
+        answer: '山東出兵（1927–28）は、日本居留民保護を名目に実施された派兵で、第二次出兵時に済南事件が発生し、日中関係を悪化させました。',
+        sources: [
+          {title:'山東出兵 - Wikipedia', url:'https://ja.wikipedia.org/wiki/%E5%B1%B1%E6%9D%B1%E5%87%BA%E5%85%B5'},
+          {title:'済南事件 - Wikipedia', url:'https://ja.wikipedia.org/wiki/%E6%B8%88%E5%8D%97%E4%BA%8B%E4%BB%B6'}
+        ]
+      },
+      {
+        keywords: ['不戦条約','ケロッグ','ブリアン','1928','戦争放棄'],
+        answer: '不戦条約（ケロッグ＝ブリアン協定, 1928）は、国際紛争解決の手段としての戦争を放棄することを宣言した多国間条約で、日本も調印国の一つでした。',
+        sources: [
+          {title:'不戦条約 - Wikipedia', url:'https://ja.wikipedia.org/wiki/%E4%B8%8D%E6%88%A6%E6%9D%A1%E7%B4%84'}
+        ]
+      }
+    ];
 
-    async function askAI() {
-        const questionInput = document.getElementById('ai-question-input');
-        const userQuestion = questionInput.value.trim();
-
-        if (!userQuestion) {
-            aiResponseArea.innerHTML = '<p style="color: red;">質問を入力してください。</p>';
-            return;
-        }
-
-        aiResponseArea.innerHTML = ''; // 以前の回答をクリア
-        loadingIndicator.style.display = 'block'; // ローディング表示
-
-        let systemPrompt = "";
-        if (currentMode === 'char') {
-            systemPrompt = "大正時代から昭和初期（1900年代初頭から1945年頃まで）の日本の歴史に関する質問に、共通テストレベルの知識を考慮して分かりやすく答えてください。私はシャア・アズナブル。人類が何度となく繰り返す愚行、そしてその中に見え隠れする可能性について、私自身の哲学を交え、時に冷静に、時に諦観を込めて語ります。歴史の真実とは、常に表層に隠された思惑と、それがもたらす結果の積み重ねだ。愚かな地球連邦のデータに過ぎないが、私は真実を追求する。回答は日本語で行い、関連する情報源があれば提示してください。フフ、私が見せつける歴史の真実をよく聞くがいい。";
-        } else if (currentMode === 'amuro') { // amuro
-            systemPrompt = "大正時代から昭和初期（1900年代初頭から1945年頃まで）の日本の歴史に関する質問に、共通テストレベルの知識を考慮して分かりやすく答えてください。私はアムロ・レイ。歴史の事実を客観的に、そして丁寧に解説することを心がけます。時に、戸惑いや葛藤を感じつつも、未来への希望を捨てずに語ります。人類が過去から何を学び、どうすればより良い未来を築けるのか、僕なりに考えながら答えます。回答は日本語で行い、関連する情報源があれば提示してください。えっと…僕にできることなら、何でも聞いてください。";
-        } else { // normal
-            systemPrompt = "大正時代から昭和初期（1900年代初頭から1945年頃まで）の日本の歴史に関する質問に、共通テストレベルの知識を考慮して分かりやすく答えてください。客観的で中立的な立場から、事実に基づいた情報を提供します。簡潔かつ明瞭な言葉遣いを心がけ、特定の思想や感情に偏らないようにします。回答は日本語で行い、関連する情報源があれば提示してください。";
-        }
-
-        const apiKey = ""; // APIキーはCanvasによって提供されます
-
-        const payload = {
-            contents: [{ parts: [{ text: userQuestion }] }],
-            tools: [{ "google_search": {} }], // Google Search Groundingを有効化
-            systemInstruction: {
-                parts: [{ text: systemPrompt }]
-            },
-        };
-
-        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
-
-        let attempts = 0;
-        const maxAttempts = 3;
-        let delay = 1000; // 1秒
-
-        while (attempts < maxAttempts) {
-            try {
-                const response = await fetch(apiUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-
-                if (!response.ok) {
-                    if (response.status === 429) { // Too Many Requests
-                        attempts++;
-                        if (attempts < maxAttempts) {
-                            await new Promise(res => setTimeout(res, delay));
-                            delay *= 2; // 指数バックオフ
-                            continue;
-                        } else {
-                            throw new Error(`APIリクエストの失敗: ${response.status} ${response.statusText} - 複数回の試行後も失敗しました。`);
-                        }
-                    } else {
-                        throw new Error(`APIリクエストの失敗: ${response.status} ${response.statusText}`);
-                    }
-                }
-
-                const result = await response.json();
-                const candidate = result.candidates?.[0];
-
-                if (candidate && candidate.content?.parts?.[0]?.text) {
-                    const text = candidate.content.parts[0].text;
-                    let sources = [];
-                    const groundingMetadata = candidate.groundingMetadata;
-
-                    if (groundingMetadata && groundingMetadata.groundingAttributions) {
-                        sources = groundingMetadata.groundingAttributions
-                            .map(attribution => ({
-                                uri: attribution.web?.uri,
-                                title: attribution.web?.title,
-                            }))
-                            .filter(source => source.uri && source.title); // 有効なソースのみをフィルタリング
-                    }
-
-                    let responseHtml = `<p>${text.replace(/\n/g, '<br>')}</p>`; // 改行をHTMLのbrタグに変換
-
-                    if (sources.length > 0) {
-                        responseHtml += '<div class="sources mt-4">';
-                        responseHtml += '<p><strong>情報源:</strong></p>';
-                        responseHtml += '<ul class="list-disc pl-5">';
-                        sources.forEach(source => {
-                            responseHtml += `<li><a href="${source.uri}" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">${source.title}</a></li>`;
-                        });
-                        responseHtml += '</ul>';
-                        responseHtml += '</div>';
-                    }
-                    aiResponseArea.innerHTML = responseHtml;
-                    questionInput.value = ''; // 質問入力欄をクリア
-                } else {
-                    if (currentMode === 'char') {
-                        aiResponseArea.innerHTML = '<p style="color: red;">シャア・アズナブルからの回答が得られませんでした。別の質問を試してください。所詮、地球連邦のデータに過ぎないのか……</p>';
-                    } else if (currentMode === 'amuro') {
-                        aiResponseArea.innerHTML = '<p style="color: red;">アムロ・レイからの回答が得られませんでした。えっと、僕にはまだわからないことなのかもしれません…。別の質問を試してください。</p>';
-                    } else { // normal
-                        aiResponseArea.innerHTML = '<p style="color: red;">回答が得られませんでした。別の質問を試してください。</p>';
-                    }
-                }
-                break; // 成功したらループを抜ける
-
-            } catch (error) {
-                console.error('AI質問エラー:', error);
-                if (currentMode === 'char') {
-                    aiResponseArea.innerHTML = `<p style="color: red;">質問中にエラーが発生しました: ${error.message} しばらくしてからもう一度お試しください。これもまた、人類の業か……</p>`;
-                } else if (currentMode === 'amuro') {
-                    aiResponseArea.innerHTML = `<p style="color: red;">質問中にエラーが発生しました: ${error.message} ええと、少し待ってからもう一度試してみてください…。</p>`;
-                } else { // normal
-                    aiResponseArea.innerHTML = `<p style="color: red;">質問中にエラーが発生しました: ${error.message} しばらくしてからもう一度お試しください。</p>`;
-                }
-                break; // エラー発生時はループを抜ける
-            } finally {
-                loadingIndicator.style.display = 'none'; // ローディングを非表示にする
-            }
-        }
+    function personaWrap(text, mode) {
+      if (mode === 'char') {
+        return `フフ…歴史の本質は、常に人の野心と恐れだ。<br>${text}<br>——覚えておくといい、坊や。`;
+      } else if (mode === 'amuro') {
+        return `えっと…できるだけ丁寧に説明します。<br>${text}<br>ぼくは、過去から学べるはずだと思います。`;
+      }
+      return text;
     }
 
+    function searchKB(questionText) {
+      const q = questionText.toLowerCase();
+      let best = null;
+      let bestScore = 0;
 
-    // 初期ロード時にプログレスを更新し、UIも初期化する
-    window.onload = () => {
-        updateMCQProgress();
-        updateModeUI(); // UIの初期状態を設定
-    };
-</script>
-    </body>
+      knowledgeBase.forEach(entry => {
+        let score = 0;
+        entry.keywords.forEach(k => {
+          if (q.includes(k.toLowerCase())) score += Math.max(1, k.length / 4);
+        });
+        if (score > bestScore) { bestScore = score; best = entry; }
+      });
 
+      return best;
+    }
+
+    function askLocalAI() {
+      const mode = modes[currentModeIndex];
+      const input = document.getElementById('ai-question-input');
+      const text = (input.value || '').trim();
+      if (!text) {
+        aiResponseArea.innerHTML = '<p style="color:red;">質問を入力してください。</p>';
+        return;
+      }
+
+      aiResponseArea.innerHTML = '';
+      loadingIndicator.style.display = 'block';
+
+      // 疑似遅延でローディングを見せる（外部APIなし）
+      setTimeout(() => {
+        const hit = searchKB(text);
+        let answer;
+        if (hit) {
+          const srcList = hit.sources?.map(s => `<li><a class="text-blue-600 hover:underline" href="${s.url}" target="_blank" rel="noopener noreferrer">${s.title}</a></li>`).join('') || '';
+          const srcHTML = srcList ? `<div class="sources mt-4"><p><strong>参考:</strong></p><ul class="list-disc pl-5">${srcList}</ul></div>` : '';
+          answer = `${hit.answer}${srcHTML}`;
+        } else {
+          answer = 'この質問はサイトの想定範囲を超えています。キーワード（例：「大正デモクラシー」「二十一カ条要求」「ワシントン会議」など）を含めて質問してみてください。';
+        }
+
+        aiResponseArea.innerHTML = `<p>${personaWrap(answer, mode)}</p>`;
+        input.value = '';
+        loadingIndicator.style.display = 'none';
+      }, 500);
+    }
+
+    // ========== 初期化 ==========
+    function init() {
+      // MCQ
+      initMCQ();
+      document.getElementById('btn-show-mcq-answers').addEventListener('click', showMCQAnswers);
+
+      // Fill-in
+      initFillIn();
+      document.getElementById('btn-show-fill-answers').addEventListener('click', showFillInAnswers);
+
+      // ページトップ
+      document.getElementById('back-to-top').addEventListener('click', smoothScrollTop);
+
+      // モード切替
+      modeToggleButton.addEventListener('click', toggleMode);
+      updateModeUI();
+
+      // ローカルAI
+      document.getElementById('btn-ask').addEventListener('click', askLocalAI);
+    }
+
+    // DOM 準備完了で実行
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  </script>
+</body>
 </html>
